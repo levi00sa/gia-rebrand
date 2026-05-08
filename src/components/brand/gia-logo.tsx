@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
 
 type GiaLogoProps = {
   compact?: boolean;
@@ -45,7 +45,7 @@ export function GiaLogoImage({
   return (
     <span className={cn("relative block shrink-0", className)}>
       <Image
-        src={isScript ? "/brand/gia-script.png" : "/brand/gia-wordmark.png"}
+        src={withBasePath(isScript ? "/brand/gia-script.png" : "/brand/gia-wordmark.png")}
         alt={isScript ? "Gia" : "GIA"}
         fill
         sizes={isScript ? "(max-width: 640px) 184px, 264px" : "(max-width: 640px) 132px, 156px"}
