@@ -1,11 +1,11 @@
+import { Suspense } from "react";
+import { ReportPageClient } from "@/app/report/report-page-client";
 import { ReportShell } from "@/components/report/report-shell";
 
-type ReportPageProps = {
-  searchParams: {
-    profile?: string;
-  };
-};
-
-export default function ReportPage({ searchParams }: ReportPageProps) {
-  return <ReportShell profile={searchParams.profile ?? "@janesocials"} />;
+export default function ReportPage() {
+  return (
+    <Suspense fallback={<ReportShell profile="@janesocials" />}>
+      <ReportPageClient />
+    </Suspense>
+  );
 }

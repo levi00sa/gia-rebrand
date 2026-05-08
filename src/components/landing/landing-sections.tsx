@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BarChart3, Brain, Clock3, MessageCircleHeart, MousePointer2, Users } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { withBasePath } from "@/lib/utils";
 
 const howItWorks = [
   {
@@ -427,12 +428,12 @@ function HowItWorksPreview({ type }: { type: string }) {
       <div className="rounded-2xl border-2 border-black bg-white p-5">
         <div className="grid h-44 place-items-center rounded-2xl bg-brand-mist">
           <span className="relative h-32 w-32 overflow-hidden rounded-full bg-white shadow-soft ring-2 ring-brand-ink/10">
-            <Image src="/brand/sofi-ai-tiktok.jpeg" alt="Sofi AI" fill sizes="128px" className="object-cover" />
+            <Image src={withBasePath("/brand/sofi-ai-tiktok.jpeg")} alt="Sofi AI" fill sizes="128px" className="object-cover" />
           </span>
         </div>
         <div className="mt-5 flex items-center gap-3">
           <span className="relative h-12 w-12 overflow-hidden rounded-full bg-white ring-2 ring-brand-ink/10">
-            <Image src="/brand/sofi-ai-tiktok.jpeg" alt="Sofi AI" fill sizes="48px" className="object-cover" />
+            <Image src={withBasePath("/brand/sofi-ai-tiktok.jpeg")} alt="Sofi AI" fill sizes="48px" className="object-cover" />
           </span>
           <div>
             <h3 className="text-xl font-black">Sofi AI</h3>
